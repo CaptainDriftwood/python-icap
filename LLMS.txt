@@ -11,7 +11,7 @@ python-icap is a Python library for communicating with ICAP (Internet Content Ad
 - High-level file scanning: `scan_file()`, `scan_bytes()`, `scan_stream()`
 - SSL/TLS support with custom certificates and mutual TLS
 - Bundled pytest plugin for testing without a live server
-- Python 3.8+ support
+- Python 3.11+ support
 
 ## Installation
 
