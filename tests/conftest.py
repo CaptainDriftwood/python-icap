@@ -138,9 +138,9 @@ def icap_service():
     if not docker_available:
         pytest.skip(f"Skipping Docker-based tests: {message}")
 
-    # Check if testcontainers is available (requires Python 3.9+)
+    # Check if testcontainers is available (it is a dev dependency)
     if not HAS_TESTCONTAINERS:
-        pytest.skip("Skipping Docker-based tests: testcontainers requires Python 3.9+")
+        pytest.skip("Skipping Docker-based tests: testcontainers is not installed")
 
     docker_path = Path(__file__).parent.parent / "docker"
 
