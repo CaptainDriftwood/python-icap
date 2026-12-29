@@ -35,18 +35,17 @@ def coverage(session: nox.Session) -> None:
     session.install("-e", ".")
     session.install(
         "pytest",
-        "pytest-cov",
+        "coverage[toml]",
+        "hypothesis",
+        "pytest-benchmark",
         "pytest-asyncio",
         "pytest-mock",
         "pytest-timeout",
         "testcontainers",
     )
-    session.run(
-        "pytest",
-        "-m",
-        "not integration",
-        "--cov=src/icap",
-        "--cov-report=term-missing",
-        "--cov-report=xml",
-        *session.posargs,
-    )
+    # pytest imports the icap entry-point plugin before pytest-cov starts.
+    session.run("coverage", "erase")
+    session.run("coverage", "run", "-m", "pytest", "-m", "not integration", *session.posargs)
+    session.run("coverage", "combine")
+    session.run("coverage", "report", "--show-missing")
+    session.run("coverage", "xml")

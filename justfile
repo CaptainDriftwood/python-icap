@@ -51,7 +51,11 @@ coverage-ci *args:
     echo "Waiting for services to initialize..."
     sleep 30
     trap "echo 'Stopping ICAP server...'; docker compose -f docker/docker-compose.yml down" EXIT
-    uv run --python 3.11 pytest --cov=src/icap --cov-report=term-missing --cov-report=xml {{ args }}
+    uv run --python 3.11 coverage erase
+    uv run --python 3.11 coverage run -m pytest {{ args }}
+    uv run --python 3.11 coverage combine
+    uv run --python 3.11 coverage report --show-missing
+    uv run --python 3.11 coverage xml
 
 # Run tests for a specific Python version
 test-version version *args:

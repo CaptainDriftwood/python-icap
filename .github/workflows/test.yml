@@ -93,7 +93,12 @@ jobs:
         sleep 30  # Wait for services to initialize
 
     - name: Run all tests with coverage
-      run: uv run pytest -v --cov=src/icap --cov-report=xml
+      run: |
+        uv run coverage erase
+        uv run coverage run -m pytest -v
+        uv run coverage combine
+        uv run coverage report --show-missing
+        uv run coverage xml
 
     - name: Stop ICAP server
       if: always()
