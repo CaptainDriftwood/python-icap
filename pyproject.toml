@@ -120,13 +120,6 @@ dev = [
 source = ["icap"]
 branch = true
 parallel = true
-omit = [
-    # Import-time only files - executed before coverage starts
-    "*/icap/__init__.py",
-    "*/icap/exception.py",
-    # Base protocol class - only tested via subclasses in integration tests
-    "*/icap/_protocol.py",
-]
 
 [tool.coverage.report]
 # Show missing line numbers in terminal output
